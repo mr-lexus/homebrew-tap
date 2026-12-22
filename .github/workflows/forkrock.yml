@@ -29,7 +29,8 @@ jobs:
       - name: Install from the public tap and test in a disposable repository
         shell: bash
         run: |
-          if ! brew tap | grep -Fxq mr-lexus/tap; then
+          taps="$(brew tap)"
+          if ! grep -Fxq mr-lexus/tap <<< "$taps"; then
             brew tap mr-lexus/tap
           fi
           path="$(brew --repository mr-lexus/tap)/Formula/forkrock.rb"
@@ -49,6 +50,9 @@ jobs:
           forkrock --trust status | grep -F 'example.txt'
           brew uninstall --formula "$FORMULA"
           hash -r
-          ! command -v forkrock
+          if command -v forkrock; then
+            echo "ForkRock is still on PATH after uninstall" >&2
+            exit 1
+          fi
           grep -Fx sample "$FORKROCK_STATE_DIR/keep"
           grep -Fx example example.txt
