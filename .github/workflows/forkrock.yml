@@ -1,0 +1,54 @@
+name: Check the published ForkRock packages
+
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/forkrock.rb", ".github/workflows/forkrock.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      FORMULA: mr-lexus/tap/forkrock
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          brew-gh-api-token: ""
+          stable: true
+      - name: Install from the public tap and test in a disposable repository
+        shell: bash
+        run: |
+          if ! brew tap | grep -Fxq mr-lexus/tap; then
+            brew tap mr-lexus/tap
+          fi
+          path="$(brew --repository mr-lexus/tap)/Formula/forkrock.rb"
+          test -f "$path"
+          ruby -c "$path"
+          brew trust --formula "$FORMULA"
+          brew audit "$FORMULA"
+          brew install --formula "$FORMULA"
+          brew test "$FORMULA"
+          export FORKROCK_STATE_DIR="$RUNNER_TEMP/forkrock-state"
+          mkdir "$FORKROCK_STATE_DIR"
+          printf '%s\n' sample > "$FORKROCK_STATE_DIR/keep"
+          git init -q --template= -b main "$RUNNER_TEMP/test"
+          cd "$RUNNER_TEMP/test"
+          forkrock --diagnose
+          printf '%s\n' example > example.txt
+          forkrock --trust status | grep -F 'example.txt'
+          brew uninstall --formula "$FORMULA"
+          hash -r
+          ! command -v forkrock
+          grep -Fx sample "$FORKROCK_STATE_DIR/keep"
+          grep -Fx example example.txt

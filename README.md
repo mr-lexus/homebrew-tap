@@ -1,5 +1,23 @@
 # Mr-lexus Tap
 
+## ForkRock
+
+[ForkRock](https://mr-lexus.github.io/ForkRock/) is a terminal Git client for reviewing changes across worktrees and finding regressions with manual or automated bisect.
+
+The formula installs a prebuilt binary for macOS 15+ or Linux with glibc on Intel/AMD x86_64 or ARM64. Use Linux Homebrew inside WSL2. ForkRock requires Git 2.45 or newer.
+
+Use the command below once the [release archives](https://github.com/mr-lexus/ForkRock/releases) are public and the formula is on the default branch of this tap.
+
+```sh
+brew install --formula mr-lexus/tap/forkrock
+forkrock --diagnose
+forkrock /path/to/project
+```
+
+In the project, check the path before granting trust. Press `?` for help or `4` to investigate a regression. See the [user guide](https://github.com/mr-lexus/ForkRock/blob/main/README.md) for more examples.
+
+Run `brew update` and `brew upgrade mr-lexus/tap/forkrock` to upgrade. Finish active bisect sessions before uninstalling with `brew uninstall mr-lexus/tap/forkrock`. Homebrew leaves your repositories and ForkRock profile in place.
+
 ## Harnesscope on macOS with a pinned Xcode version
 
 Install the prebuilt binary cask; no local compilation or Xcode update is needed:
