@@ -4,9 +4,11 @@
 
 [ForkRock](https://mr-lexus.github.io/ForkRock/) is a terminal Git client for reviewing changes across worktrees and finding regressions with manual or automated bisect.
 
-The formula installs a prebuilt binary for macOS 15+ or Linux with glibc on Intel/AMD x86_64 or ARM64. Use Linux Homebrew inside WSL2. ForkRock requires Git 2.45 or newer.
+The formula installs a prebuilt binary for macOS 15+ or Linux on x86_64 and ARM64. ForkRock requires Git 2.45 or newer. Use Linux Homebrew inside WSL2.
 
-Use the command below once the [release archives](https://github.com/mr-lexus/ForkRock/releases) are public and the formula is on the default branch of this tap.
+The Linux 1.0.0 binaries require glibc 2.38 or newer on x86_64 and 2.39 or newer on ARM64. Both were tested on glibc 2.39. On older systems, follow the [source build instructions](https://github.com/mr-lexus/ForkRock/blob/v1.0.0/docs/user/install.md).
+
+Install the formula or download the [release archives](https://github.com/mr-lexus/ForkRock/releases).
 
 ```sh
 brew install --formula mr-lexus/tap/forkrock
