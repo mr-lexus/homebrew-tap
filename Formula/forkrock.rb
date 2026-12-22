@@ -8,24 +8,24 @@ class Forkrock < Formula
   on_macos do
     on_arm do
       url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-aarch64-apple-darwin.tar.gz"
-      sha256 "7c42947f75e44eff3344fb67f42fa95404469c0ced6698b5b16e7118f3ac3a4c"
+      sha256 "3eaf2d377cb3bc2b06522dcff98fcdad08cd52cf0b6bc58542f43416f38f688f"
     end
 
     on_intel do
       url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "917105e3905fe7d7c9569b6a7bd858e50ac4d8c02e19b8ac2a1b828f0aa73c9e"
+      sha256 "aab7afae159baa3e4d53e6363879e03a0ecd6c5965cbd5ab36ebe3fa1d3b5202"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "8f1d725298e3dcde80fe12927ba6c86b9acd42f7cfcfcdc7e5d7bbf1f3cf5666"
+      sha256 "0fc4a390a084707b3326fb42c6ef804461359912dc3781e86a675aa8423070f9"
     end
 
     on_intel do
       url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "0669ff456a6bc9424ca9ad42934306b3c227a558f63e6d2edb9c5eeeb4e5e0f7"
+      sha256 "f15507bc47e205dfd24af7ecb5caab7bd36d2847fed870a05c36f6384cd271ba"
     end
   end
 
