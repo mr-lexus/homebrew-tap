@@ -1,5 +1,5 @@
 class Forkrock < Formula
-  desc "Terminal Git client with worktree history and regression search"
+  desc "Terminal Git client for reviewing changes across worktrees"
   homepage "https://github.com/mr-lexus/ForkRock"
   license "Apache-2.0"
 
@@ -7,25 +7,25 @@ class Forkrock < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-aarch64-apple-darwin.tar.gz"
-      sha256 "3eaf2d377cb3bc2b06522dcff98fcdad08cd52cf0b6bc58542f43416f38f688f"
+      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.1.0/forkrock-v1.1.0-aarch64-apple-darwin.tar.gz"
+      sha256 "980b5c14958ed1ff8195570567f652d890448f157e35df9f42abd8db5804633d"
     end
 
     on_intel do
-      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "aab7afae159baa3e4d53e6363879e03a0ecd6c5965cbd5ab36ebe3fa1d3b5202"
+      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.1.0/forkrock-v1.1.0-x86_64-apple-darwin.tar.gz"
+      sha256 "f311710316c1a92cba34734dcf4c246a11c01d6ce561ccb5ce936d5914b239cd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "0fc4a390a084707b3326fb42c6ef804461359912dc3781e86a675aa8423070f9"
+      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.1.0/forkrock-v1.1.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "456575058a91f8ebe512ac599ef1c7a68169ae7e31b5d68945b9b5084ab98f3b"
     end
 
     on_intel do
-      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.0.0/forkrock-v1.0.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f15507bc47e205dfd24af7ecb5caab7bd36d2847fed870a05c36f6384cd271ba"
+      url "https://github.com/mr-lexus/ForkRock/releases/download/v1.1.0/forkrock-v1.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "a701924eae611b63df9a65d97d2f0b55188d097ad2820c80ecaaa3623d50df9a"
     end
   end
 
