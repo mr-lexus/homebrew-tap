@@ -6,7 +6,7 @@
 
 The formula installs a prebuilt binary for macOS 15+ or Linux on x86_64 and ARM64. ForkRock requires Git 2.45 or newer. Use Linux Homebrew inside WSL2.
 
-The Linux 1.1.0 binaries require glibc 2.38 or newer on x86_64 and 2.39 or newer on ARM64. Both were tested on glibc 2.39. On older systems, follow the [source build instructions](https://github.com/mr-lexus/ForkRock/blob/v1.1.0/docs/user/install.md).
+The Linux 1.2.0 binaries require glibc 2.38 or newer on x86_64 and 2.39 or newer on ARM64. Both were tested on glibc 2.39. On older systems, follow the [source build instructions](https://github.com/mr-lexus/ForkRock/blob/v1.2.0/docs/user/install.md).
 
 Install the formula or download the [release archives](https://github.com/mr-lexus/ForkRock/releases).
 
@@ -16,7 +16,9 @@ forkrock --diagnose
 forkrock /path/to/project
 ```
 
-Check the project path before granting trust. Choose a Nerd Font Mono in your terminal or enter `:icons plain` for text labels. Press `x` to select changes, `m` to switch between private selection and the Git index, or `c` to review a commit. See the [interface guide](https://github.com/mr-lexus/ForkRock/blob/v1.1.0/docs/user/interface.md) for examples.
+Check the project path before granting trust. Select a Nerd Font Mono in your terminal or enter `:icons plain` for text labels. Press `x` to select changes, `m` to switch between private selection and the Git index, or `c` to review a commit.
+
+Press `2` to browse commits, changed files and patches. Use `F5` to fetch, `F6` to manage branches and `F7` to compare with a base branch. Open `F4` to synchronize or resolve an ongoing conflict. See the [interface guide](https://github.com/mr-lexus/ForkRock/blob/v1.2.0/docs/user/interface.md) for examples.
 
 Run `brew update` and `brew upgrade mr-lexus/tap/forkrock` to upgrade. Finish active bisect sessions before uninstalling with `brew uninstall mr-lexus/tap/forkrock`. Homebrew leaves your repositories and ForkRock profile in place.
 
