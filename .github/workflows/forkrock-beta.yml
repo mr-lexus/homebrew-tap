@@ -1,0 +1,63 @@
+name: Check the published ForkRock beta
+
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/forkrock-beta.rb", ".github/workflows/forkrock-beta.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      FORMULA: mr-lexus/tap/forkrock-beta
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          brew-gh-api-token: ""
+          stable: true
+      - name: Install the public beta alongside stable
+        shell: bash
+        run: |
+          test "$(uname -m)" = arm64
+          brew install --formula mr-lexus/tap/forkrock
+          forkrock --version > "$RUNNER_TEMP/stable-version"
+          brew install --formula "$FORMULA"
+          brew audit "$FORMULA"
+          brew test "$FORMULA"
+          forkrock-beta --diagnose
+          forkrock --version | diff -u "$RUNNER_TEMP/stable-version" -
+      - name: Verify the default and custom profiles
+        shell: bash
+        run: |
+          repo="$RUNNER_TEMP/sample project"
+          git init -q --template= -b main "$repo"
+          cd "$repo"
+          printf '%s\n' sample > example.txt
+          forkrock-beta --trust status | grep -F 'example.txt'
+          export HOME="$RUNNER_TEMP/test home"
+          mkdir -p "$HOME"
+          unset FORKROCK_STATE_DIR
+          forkrock-beta --trust project add
+          state="$HOME/Library/Application Support/forkrock-beta/projects.json"
+          test -s "$state"
+          test ! -e "$HOME/Library/Application Support/forkrock/projects.json"
+          export FORKROCK_STATE_DIR="$RUNNER_TEMP/custom state"
+          forkrock-beta --trust project add
+          test -s "$FORKROCK_STATE_DIR/projects.json"
+          echo "BETA_REGISTRY=$state" >> "$GITHUB_ENV"
+      - name: Remove only the beta
+        shell: bash
+        run: |
+          brew uninstall --formula "$FORMULA"
+          hash -r
+          if command -v forkrock-beta; then exit 1; fi
+          forkrock --version | diff -u "$RUNNER_TEMP/stable-version" -
+          test -s "$BETA_REGISTRY"
+          grep -Fx sample "$RUNNER_TEMP/sample project/example.txt"

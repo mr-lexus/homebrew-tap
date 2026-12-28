@@ -22,6 +22,20 @@ Press `2` to browse commits, changed files and patches. Use `F5` to fetch, `F6` 
 
 Run `brew update` and `brew upgrade mr-lexus/tap/forkrock` to upgrade. Finish active bisect sessions before uninstalling with `brew uninstall mr-lexus/tap/forkrock`. Homebrew leaves your repositories and ForkRock profile in place.
 
+### ForkRock beta for Apple Silicon
+
+The [1.3.0-beta.1 preview](https://github.com/mr-lexus/ForkRock/releases/tag/v1.3.0-beta.1) runs on Apple Silicon with macOS 15 or later. You can install it alongside stable.
+
+```sh
+brew install --formula mr-lexus/tap/forkrock-beta
+forkrock-beta --diagnose
+forkrock-beta /path/to/project
+```
+
+Run `brew update` first if you already use this tap. Use `brew upgrade mr-lexus/tap/forkrock-beta` to update or `brew uninstall mr-lexus/tap/forkrock-beta` to remove the preview.
+
+The beta keeps projects, preferences and drafts in `~/Library/Application Support/forkrock-beta`. An explicit `FORKROCK_STATE_DIR` takes precedence. Keep separate profiles because stable 1.2.0 can discard saved trust when writing its project list. ChatGPT sign-in is shared.
+
 ## Harnesscope on macOS with a pinned Xcode version
 
 Install the prebuilt binary cask; no local compilation or Xcode update is needed:
