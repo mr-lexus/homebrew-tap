@@ -1,8 +1,8 @@
 class ForkrockBeta < Formula
   desc "Preview of the ForkRock terminal Git client for Apple Silicon"
   homepage "https://github.com/mr-lexus/ForkRock"
-  url "https://github.com/mr-lexus/ForkRock/releases/download/v1.3.0-beta.1/forkrock-v1.3.0-beta.1-aarch64-apple-darwin.tar.gz"
-  sha256 "330f3b0abb31d4c3ac3b6d8091656c9fc5750c4810a5285e186a82debafbfe81"
+  url "https://github.com/mr-lexus/ForkRock/releases/download/v1.3.0-beta.2/forkrock-v1.3.0-beta.2-aarch64-apple-darwin.tar.gz"
+  sha256 "4f03184bcc39629f990074dad99e073352e07dcba16d56b086de0bf0405c35d6"
   license "Apache-2.0"
 
   depends_on arch: :arm64
