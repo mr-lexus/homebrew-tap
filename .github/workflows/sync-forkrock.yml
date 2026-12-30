@@ -156,5 +156,5 @@ jobs:
           git diff --cached --check
           if git diff --cached --quiet -- "${files[@]}"; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "build: sync ForkRock $TAG for both Homebrew commands" -- "${files[@]}"
+            commit -m "build: update ForkRock packages to ${TAG#v}" -- "${files[@]}"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
